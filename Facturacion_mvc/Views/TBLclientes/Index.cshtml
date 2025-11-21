@@ -1,0 +1,30 @@
+﻿@model IEnumerable<Facturacion_mvc.Models.TBLCLIENTES>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutFacturacion.cshtml";
+}
+
+<h2>ADMIN CLIENTES</h2>
+<div class="well">
+    @Html.ActionLink("+Nuevo", "Nuevo", "TBLclientes", null, new { @class = "btn btn-success" })
+</div>
+<table class="table">
+    <tr>
+        <th>Nombre</th>
+        <th>Documento</th>
+        <th>Telefono</th>
+        <th>Correo</th>
+        <th>ACCIONES</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.StrNombre</td>
+            <td>@item.NumDocumento</td>
+            <td>@item.StrTelefono</td>
+            <td>@item.StrEmail</td>
+            <td><a href="/TBLclientes/Editar/@item.IdCliente" class="btn-outline-info">Editar</a><a href="/TBLclientes/Borrar/@item.IdCliente" class="btn-danger"> Borrar</a></td>
+        </tr>
+    }
+</table>

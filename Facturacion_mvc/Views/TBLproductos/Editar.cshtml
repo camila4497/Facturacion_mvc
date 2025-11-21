@@ -1,0 +1,54 @@
+﻿@model Facturacion_mvc.Models.TBLPRODUCTO
+
+@{
+    ViewBag.Title = "Editar Producto";
+    Layout = "~/Views/Shared/_LayoutFacturacion.cshtml";
+}
+
+<h2 class="well">Editar Producto</h2>
+
+@Html.ValidationSummary(false, "", new { @class = "text-danger alert alert-danger" })
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">
+        <strong>¡Error!</strong> @ViewBag.ErrorMessage
+    </div>
+}
+@using (Html.BeginForm("Editar", "TBLproductos", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(d => d.IdProducto)
+    <p>@Html.LabelFor(d => d.StrNombre) : @Html.TextBoxFor(d => d.StrNombre) </p>
+    <p> CÓDIGO : @Html.TextBoxFor(d => d.StrCodigo) </p>
+    <p> PRECIO COMPRA : @Html.TextBoxFor(d => d.NumPrecioCompra) </p>
+    <div style="margin-bottom: 20px;">
+        <label>FOTO ACTUAL/NUEVA:</label>
+        <br />
+        <img id="VistaPreviaFoto" src="@Model.strFoto" alt="Vista Previa de la Foto" width="150" height="150" style="border: 1px solid #ccc; margin-top: 10px;" />
+        <input type="file" name="FotoProducto" id="FotoProducto" accept="image/*" />
+    </div>
+    <p>@Html.LabelFor(d => d.NumPrecioVenta) : @Html.TextBoxFor(d => d.NumPrecioVenta) </p>
+    <p>@Html.LabelFor(d => d.NumStock) : @Html.TextBoxFor(d => d.NumStock) </p>
+    <p> DETALLES : @Html.TextAreaFor(d => d.StrDetalle) </p>
+    <p> CATEGORÍA : @Html.DropDownList("IdCategoria") </p>
+    <input value="Guardar Cambios" type="submit" class="btn btn-success">
+    <a class="btn btn-primary" href="@Url.Action("Index", "TBLproductos")">Retornar</a>
+}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#FotoProducto").change(function () {
+            const input = this;
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#VistaPreviaFoto').attr('src', e.target.result);
+                };
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                $('#VistaPreviaFoto').attr('src', '@Model.strFoto');
+            }
+        });
+    });
+</script>
